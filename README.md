@@ -8,6 +8,8 @@ A Model Context Protocol (MCP) server that provides AI assistants with real-time
 - **Options**: Options chains with strikes, prices, and volume
 - **Technical Analysis**: Moving averages, RSI, Sharpe ratio
 - **Comparisons**: Compare multiple stocks across metrics
+- **News**: Get recent company news headlines
+- **Dividends**: Get dividend history for a stock
 
 ## Installation
 
@@ -35,14 +37,45 @@ Add to Claude Desktop config:
 
 ## Available Tools
 
-- `get_stock_price` - Current price and metrics
-- `get_historical_data` - Historical price data
-- `get_options_chain` - Options data for calls/puts
-- `calculate_moving_average` - SMA/EMA calculations
-- `calculate_rsi` - Relative Strength Index
-- `calculate_sharpe_ratio` - Risk-adjusted returns
-- `compare_stocks` - Multi-stock comparison
-- `clear_cache` - Clear cached data
+Here is a detailed list of the tools available through this server.
+
+### Stock Data
+
+- `get_stock_price(symbol: str)`
+  > Get current stock price and basic info.
+
+- `get_historical_data(symbol: str, period: str = "1mo", interval: str = "1d")`
+  > Get historical price data for a stock.
+
+- `get_options_chain(symbol: str, expiration_date: Optional[str] = None, sort_by: Optional[str] = "volume", limit: int = 20, descending: bool = True)`
+  > Get options chain data for a stock.
+
+- `get_company_news(symbol: str, limit: int = 5)`
+  > Get recent company news headlines.
+
+- `get_dividends(symbol: str, period: str = "5y")`
+  > Get dividend history for a stock.
+
+### Financial Calculations
+
+- `calculate_moving_average(symbol: str, period: int = 20, ma_type: str = "SMA")`
+  > Calculate moving average for a stock.
+
+- `calculate_rsi(symbol: str, period: int = 14)`
+  > Calculate Relative Strength Index (RSI) for a stock.
+
+- `calculate_sharpe_ratio(symbol: str, period: str = "1y", risk_free_rate: float = 0.05)`
+  > Calculate Sharpe Ratio for a stock.
+
+### Comparison
+
+- `compare_stocks(symbols: List[str], metric: str = "performance")`
+  > Compare multiple stocks by various metrics.
+
+### Utility
+
+- `clear_cache()`
+  > Clear the cache to force fresh data retrieval.
 
 ## Usage Examples
 
@@ -51,6 +84,8 @@ Add to Claude Desktop config:
 "Show me TSLA's 50-day moving average"
 "Compare AAPL, MSFT, and GOOGL performance"
 "Get SPY options expiring this Friday"
+"What is the latest news for NVDA?"
+"Show me the dividend history for KO over the last 10 years."
 ```
 
 ## Troubleshooting
